@@ -2,6 +2,8 @@
 #include <stdio.h>
 
 void print_dummy(const char *names, const unsigned char *f, int n) {
+    /* Функция для выявления фиктивных переменных */
+
     printf("Фиктивные переменные: ");
     int found = 0;
     for (int i = 0; i < n; i++) {

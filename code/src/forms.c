@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 void print_pdnf(const char *names, const unsigned char *f, int n) {
+    /* Функция для вывода выражения в СДНФ */
     int first = 1;
     printf("СДНФ: ");
 
@@ -32,6 +33,7 @@ void print_pdnf(const char *names, const unsigned char *f, int n) {
 }
 
 void print_pcnf(const char *names, const unsigned char *f, int n) {
+    /* Функция для вывода выражения в СКНФ */
     int first = 1;
     printf("СКНФ: ");
 

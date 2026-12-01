@@ -1,3 +1,4 @@
+#include "basis.h"
 #include "common.h"
 #include "dummy.h"
 #include "forms.h"
@@ -57,6 +58,12 @@ int main(int argc, char *argv[]) {
 
     // Печать фиктивных переменных
     print_dummy(names, f, n);
+    printf("=========\n");
+
+    // Печать функции в базисах
+    print_basis_boolean(names, f, n);
+    print_basis_pierce(names, f, n);
+    print_basis_sheffer(names, f, n);
     printf("=========\n");
 
     // Освобождение памяти вектора значений

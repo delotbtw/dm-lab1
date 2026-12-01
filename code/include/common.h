@@ -3,5 +3,6 @@
 
 #define MAX_LENGTH 256
 #define MAXVARS 20
+#define BUF 1048576
 
 #endif

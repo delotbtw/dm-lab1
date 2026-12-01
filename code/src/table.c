@@ -47,6 +47,7 @@ static int calculate(const char *rpn, const char *names, int n, int mask) {
 }
 
 void fill_table(const char *rpn, const char *names, int n, unsigned char *f) {
+    /* Функция для заполнения вектора значений */
     for (int mask = 0; mask < (1 << n); mask++) {
         f[mask] = calculate(rpn, names, n, mask);
     }
