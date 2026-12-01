@@ -1,4 +1,5 @@
 #include "common.h"
+#include "dummy.h"
 #include "forms.h"
 #include "input.h"
 #include "rpn.h"
@@ -52,6 +53,10 @@ int main(int argc, char *argv[]) {
     print_pdnf(names, f, n);
     printf("=========\n");
     print_pcnf(names, f, n);
+    printf("=========\n");
+
+    // Печать фиктивных переменных
+    print_dummy(names, f, n);
     printf("=========\n");
 
     // Освобождение памяти вектора значений
