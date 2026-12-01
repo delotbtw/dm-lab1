@@ -181,20 +181,83 @@ void print_table(const char *names, const unsigned char *f, int n) {
     }
 }
 
+void print_pdnf(const char *names, const unsigned char *f, int n) {
+    int first = 1;
+    printf("СДНФ: ");
+
+    for (int mask = 0; mask < (1 << n); mask++) {
+        if (f[mask] == 1) {
+            if (first == 0) {
+                printf("+");
+            }
+            printf("(");
+            for (int i = 0; i < n; i++) {
+                int bit = (mask >> (n - 1 - i)) & 1;
+                if (i > 0) {
+                    printf("*");
+                }
+                if (bit == 0) {
+                    printf("~");
+                }
+                printf("%c", names[i]);
+            }
+            printf(")");
+            first = 0;
+        }
+    }
+    if (first) {
+        printf("не существует, т.к. функция тождественно равна 0.");
+    }
+    printf("\n");
+}
+
+void print_pcnf(const char *names, const unsigned char *f, int n) {
+    int first = 1;
+    printf("СКНФ: ");
+
+    for (int mask = 0; mask < (1 << n); mask++) {
+        if (f[mask] == 0) {
+            if (first == 0) {
+                printf("*");
+            }
+            printf("(");
+            for (int i = 0; i < n; i++) {
+                int bit = (mask >> (n - 1 - i)) & 1;
+                if (i > 0) {
+                    printf("+");
+                }
+                if (bit == 1) {
+                    printf("~");
+                }
+                printf("%c", names[i]);
+            }
+            printf(")");
+            first = 0;
+        }
+    }
+    if (first) {
+        printf("не существует, т.к. функция тождественно равна 1.");
+    }
+    printf("\n");
+}
+
 int main(int argc, char *argv[]) {
     // Проверка того, что файл вообще передали
     if (argc < 2) {
         fprintf(stderr, "Нужен путь к файлу\n");
         return 1;
     }
+    printf("=========\n");
     printf("Файл %s\n", argv[1]);
+    printf("=========\n");
 
     // Чтение файла
     char buffer[MAX_LENGTH];
     if (read_formula(argv[1], buffer, MAX_LENGTH) != 0) {
         return 1;
     }
-    printf("%s\n", buffer);
+    printf("Формула: %s\n", buffer);
+    printf("=========\n");
 
     // Сбор переменных
     char names[MAXVARS + 1];
@@ -218,6 +281,12 @@ int main(int argc, char *argv[]) {
     // Поиск вектора значений и печать таблицы
     fill_table(rpn, names, n, f);
     print_table(names, f, n);
+    printf("=========\n");
+
+    // Печать СДНФ и СКНФ
+    print_pdnf(names, f, n);
+    printf("=========\n");
+    print_pcnf(names, f, n);
 
     // Освобождение памяти вектора значений
     free(f);
