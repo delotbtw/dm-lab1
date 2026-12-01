@@ -5,7 +5,8 @@
 #include <string.h>
 
 static int make_not(char basis, const char *x, char *out) {
-    /* Перевод not (~) из булева базиса в другие*/
+    /* Перевод not (~) из булева базиса в другие,
+        возвращает 1, если поместилось и 0, если нет*/
     int len;
     if (basis == 'b') {
         len = snprintf(out, BUF, "~%s", x);
@@ -18,7 +19,8 @@ static int make_not(char basis, const char *x, char *out) {
 }
 
 static int make_and(char basis, const char *x, const char *y, char *out) {
-    /* Перевод and (*) из булева базиса в другие*/
+    /* Перевод and (*) из булева базиса в другие,
+        возвращает 1, если поместилось и 0, если нет*/
     int len;
     if (basis == 'b') {
         len = snprintf(out, BUF, "(%s*%s)", x, y);
@@ -31,7 +33,8 @@ static int make_and(char basis, const char *x, const char *y, char *out) {
 }
 
 static int make_or(char basis, const char *x, const char *y, char *out) {
-    /* Перевод or (+) из булева базиса в другие*/
+    /* Перевод or (+) из булева базиса в другие,
+        возвращает 1, если поместилось и 0, если нет*/
     int len;
     if (basis == 'b') {
         len = snprintf(out, BUF, "(%s+%s)", x, y);
@@ -113,8 +116,22 @@ static void build_constant(char basis, const char *names, int value,
     }
 }
 
+static void make_coefficients(unsigned char *k, int n) {
+    /* Функция для преобразования f в вектор коэффицентов при всех возможных
+     * комбинациях переменных, что позволяет построить полином */
+    for (int i = 0; i < n; i++) {
+        int bit = 1 << (n - 1 - i);
+        for (int mask = 0; mask < (1 << n); mask++) {
+            if (mask & bit) {
+                k[mask] ^= k[mask ^ bit];
+            }
+        }
+    }
+}
+
 static void print_basis(const char basis, const char *names,
                         const unsigned char *f, int n) {
+    /* b — булев базис, p — базис на стрелке пирса, s — штрих шеффера */
     // Если нет переменных
     if (n == 0) {
         printf("%d\n", f[0]);
@@ -166,4 +183,47 @@ void print_basis_sheffer(const char *names, const unsigned char *f, int n) {
     print_basis('s', names, f, n);
 }
 
-void print_basis_zhegalkin(const char *names, const unsigned char *f, int n) {}
+void print_basis_zhegalkin(const char *names, const unsigned char *f, int n) {
+    printf("Базис {^, *, 1}: ");
+
+    // Копия f, выделение памяти и проверка того, что она выделилась
+    unsigned char *k = malloc(1 << n);
+    if (k == NULL) {
+        fprintf(stderr,
+                "Не была выделена память, требуемая для перевода в базис.\n");
+        return;
+    }
+    memcpy(k, f, 1 << n);
+    make_coefficients(k, n);
+
+    // Печать слагаемых полинома
+    int first_term = 1;
+    for (int mask = 0; mask < (1 << n); mask++) {
+        if (k[mask] == 1) {
+            if (!first_term) {
+                printf(" ^ ");
+            }
+            first_term = 0;
+            if (mask == 0) {
+                printf("1");
+            } else {
+                int first_lit = 1;
+                // Сборка одночлена
+                for (int i = 0; i < n; i++) {
+                    if (((mask >> (n - 1 - i)) & 1) == 1) {
+                        if (!first_lit) {
+                            printf("*");
+                        }
+                        printf("%c", names[i]);
+                        first_lit = 0;
+                    }
+                }
+            }
+        }
+    }
+    if (first_term) {
+        printf("0");
+    }
+    printf("\n");
+    free(k);
+}

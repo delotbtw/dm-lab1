@@ -22,6 +22,10 @@ void print_pdnf(const char *names, const unsigned char *f, int n) {
                 }
                 printf("%c", names[i]);
             }
+            // Нет переменных: единственный терм это константа 1
+            if (n == 0) {
+                printf("1");
+            }
             printf(")");
             first = 0;
         }
@@ -52,6 +56,10 @@ void print_pcnf(const char *names, const unsigned char *f, int n) {
                     printf("~");
                 }
                 printf("%c", names[i]);
+            }
+            // Нет переменных: единственный множитель это константа 0
+            if (n == 0) {
+                printf("0");
             }
             printf(")");
             first = 0;

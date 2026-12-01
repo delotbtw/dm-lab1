@@ -52,7 +52,6 @@ int main(int argc, char *argv[]) {
 
     // Печать СДНФ и СКНФ
     print_pdnf(names, f, n);
-    printf("=========\n");
     print_pcnf(names, f, n);
     printf("=========\n");
 
@@ -64,6 +63,7 @@ int main(int argc, char *argv[]) {
     print_basis_boolean(names, f, n);
     print_basis_pierce(names, f, n);
     print_basis_sheffer(names, f, n);
+    print_basis_zhegalkin(names, f, n);
     printf("=========\n");
 
     // Освобождение памяти вектора значений

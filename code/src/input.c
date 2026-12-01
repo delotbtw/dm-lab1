@@ -17,9 +17,13 @@ int read_formula(const char *path, char *buffer, int size) {
     if (fgets(buffer, size, file) != NULL) {
         buffer[strcspn(buffer, "\n")] = '\0';
 
+        int len = 0;
         for (int i = 0; buffer[i] != '\0'; i++) {
-            buffer[i] = tolower((unsigned char)buffer[i]);
+            if (!isspace((unsigned char)buffer[i])) {
+                buffer[len++] = tolower((unsigned char)buffer[i]);
+            }
         }
+        buffer[len] = '\0';
     } else {
         fprintf(stderr, "Файл пуст!\n");
         fclose(file);
